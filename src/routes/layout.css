@@ -1,0 +1,136 @@
+@import 'tailwindcss';
+
+/*
+ * Paleta del negocio (imagen "proyecto CD").
+ * Se redefine en @theme para que TODAS las clases de Tailwind (botones,
+ * badges, bordes de foco, etc.) usen los mismos colores sin tocar cada página.
+ */
+@theme {
+	/* Azul profundo: acción principal y navegación */
+	--color-blue-50: #eef2f9;
+	--color-blue-100: #dbe4f3;
+	--color-blue-200: #b8cae6;
+	--color-blue-500: #1a4fa0;
+	--color-blue-600: #0c3b89;
+	--color-blue-700: #0a3173;
+	--color-blue-800: #08295e;
+	--color-blue-900: #062048;
+
+	/* Verde esmeralda: altas, cobros y estados correctos */
+	--color-emerald-50: #e8f7f1;
+	--color-emerald-100: #cceede;
+	--color-emerald-200: #a1dbc3;
+	--color-emerald-500: #02a56b;
+	--color-emerald-600: #029261;
+	--color-emerald-700: #157a42;
+	--color-emerald-800: #116235;
+	--color-emerald-900: #0d4d2a;
+
+	--color-green-50: #e8f7f1;
+	--color-green-100: #cceede;
+	--color-green-500: #029261;
+	--color-green-600: #157a42;
+	--color-green-700: #116235;
+	--color-green-800: #0d4d2a;
+
+	/* Naranja / ámbar: salidas, avisos y acciones de atención */
+	--color-amber-50: #fef1e7;
+	--color-amber-100: #fde1c9;
+	--color-amber-200: #fbc293;
+	--color-amber-300: #f8a85f;
+	--color-amber-500: #f26d20;
+	--color-amber-600: #d8760b;
+	--color-amber-700: #a06009;
+	--color-amber-800: #7d4a07;
+	--color-amber-900: #5e3705;
+
+	--color-orange-50: #fef1e7;
+	--color-orange-100: #fde1c9;
+	--color-orange-500: #f26d20;
+	--color-orange-600: #d8760b;
+	--color-orange-700: #a06009;
+
+	/* Rojo: operaciones peligrosas */
+	--color-red-50: #fdecec;
+	--color-red-100: #fbd5d5;
+	--color-red-200: #f6aaaa;
+	--color-red-500: #ec3536;
+	--color-red-600: #e12728;
+	--color-red-700: #b91e1f;
+	--color-red-800: #951819;
+	--color-red-900: #731315;
+
+	/* Neutro cálido de la paleta para fondos claros */
+	--color-slate-50: #f7f8f6;
+	--color-slate-100: #e7e9e6;
+	--color-slate-800: #303c4b;
+	--color-slate-900: #1e2733;
+}
+
+/*
+ * Pantallas táctiles (teléfono Android / tablet):
+ * - Los campos con fuente menor a 16px hacen que el navegador haga zoom al
+ *   enfocarlos; forzar 16px evita ese salto al escribir.
+ * - touch-action: manipulation quita el retardo de ~300 ms del doble toque.
+ * - Se oculta el resaltado azul que Android/iOS ponen al tocar.
+ */
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+body {
+	-webkit-tap-highlight-color: transparent;
+}
+
+input,
+select,
+textarea {
+	font-size: 16px;
+}
+
+button,
+a,
+label[for],
+summary {
+	touch-action: manipulation;
+}
+
+/* Los modales respetan el alto visible aunque aparezca la barra del navegador. */
+.modal-panel {
+	max-height: 90vh;
+	max-height: 90dvh;
+}
+
+/*
+ * Impresión de facturas: al imprimir solo se ve el comprobante
+ * (#factura-imprimible) y se oculta el resto de la interfaz.
+ */
+@media print {
+	@page {
+		margin: 12mm;
+	}
+
+	body {
+		background: #fff;
+	}
+
+	body * {
+		visibility: hidden;
+	}
+
+	#factura-imprimible,
+	#factura-imprimible * {
+		visibility: visible;
+	}
+
+	#factura-imprimible {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		border: none;
+		padding: 0;
+		box-shadow: none;
+	}
+}
