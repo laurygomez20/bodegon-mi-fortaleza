@@ -13,7 +13,9 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 
-			// adapter-auto detecta Vercel y usa @sveltejs/adapter-vercel (ya instalado).
+			// En Vercel, adapter-auto detecta el entorno y usa @sveltejs/adapter-vercel
+			// (instalado). Antes de un `vercel build` local en Windows, usá WSL o
+			// modo desarrollador: el adapter de Vercel crea symlinks.
 			adapter: adapter()
 		})
 	]
